@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAIS-CHAIN | Verifikasi Dokumen - MA Islamiyah Senori</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #f4f9f5;
+    color: #14251a;
+    min-height: 100vh;
+  }
+  header.top {
+    background: #ffffff;
+    border-bottom: 3px solid #f0c419;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  header.top img { width: 44px; height: auto; }
+  header.top .school-name { font-size: 13px; color: #5a6b60; }
+  header.top .brand { font-size: 20px; font-weight: 800; color: #0d5c2e; }
+
+  main {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+    text-align: center;
+  }
+  .tagline {
+    font-size: 15px;
+    color: #5a6b60;
+    margin-bottom: 36px;
+  }
+
+  .card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 32px 28px;
+    box-shadow: 0 12px 40px rgba(13,92,46,0.12);
+    text-align: left;
+  }
+  label {
+    display: block;
+    font-size: 12px;
+    color: #5a6b60;
+    margin-bottom: 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .file-drop {
+    border: 2px dashed #cfe6d6;
+    border-radius: 12px;
+    padding: 30px 16px;
+    text-align: center;
+    background: #f6fbf7;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .file-drop:hover { border-color: #0d5c2e; background: #eef8f0; }
+  .file-drop input { display: none; }
+  .file-drop-label { font-size: 13px; color: #5a6b60; }
+  .file-name { font-size: 12px; color: #0d5c2e; margin-top: 8px; word-break: break-all; font-weight: 700; }
+  button.main-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    background: #0d5c2e;
+    border: none;
+    border-radius: 10px;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  button.main-btn:hover { background: #0a4823; }
+  #result {
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    white-space: pre-wrap;
+    line-height: 1.6;
+    display: none;
+    border-left: 4px solid;
+  }
+  #result.show { display: block; }
+  #result.valid { background: #eafaf0; border-color: #0d5c2e; color: #0d5c2e; }
+  #result.invalid { background: #fdecec; border-color: #b3261e; color: #b3261e; }
+  #result.info { background: #fdf7e5; border-color: #f0c419; color: #7a5f00; }
+
+  .steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 36px 0;
+    color: #5a6b60;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .steps .arrow { color: #f0c419; font-size: 16px; }
+
+  .about {
+    margin-top: 40px;
+    text-align: left;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 24px 26px;
+  }
+  .about h2 { font-size: 16px; color: #0d5c2e; margin-bottom: 10px; }
+  .about p { font-size: 13px; color: #4a584f; line-height: 1.7; }
+
+  footer {
+    text-align: center;
+    padding: 28px 24px 40px;
+    font-size: 12px;
+    color: #8a9990;
+  }
+  footer .powered { margin-top: 4px; font-weight: 700; color: #0d5c2e; }
+</style>
+</head>
+<body>
+  <header class="top">
+    <img src="image.png">
+    <div>
+      <div class="school-name">MA Islamiyah Senori</div>
+      <div class="brand">MAIS-CHAIN</div>
+    </div>
+  </header>
+
+  <main>
+    <p class="tagline">Verifikasi Dokumen Berbasis Blockchain</p>
+
+    <div class="card">
+      <label>Dokumen Ijazah</label>
+      <div class="file-drop" onclick="document.getElementById('fileInput').click()">
+        <input type="file" id="fileInput" onchange="fileName()">
+        <div class="file-drop-label">Klik untuk memilih file (PDF/JPG/PNG)</div>
+        <div class="file-name" id="fileName"></div>
+      </div>
+
+      <button class="main-btn" onclick="verifikasiSertifikat()">Cek Keaslian</button>
+
+      <div id="result"></div>
+    </div>
+
+    <div class="steps">
+      <span>Dokumen</span>
+      <span class="arrow">&rarr;</span>
+      <span>Blockchain</span>
+      <span class="arrow">&rarr;</span>
+      <span>Verifikasi</span>
+    </div>
+
+    <div class="about">
+      <h2>Apa itu MAIS-CHAIN?</h2>
+      <p>MAIS-CHAIN adalah platform verifikasi dokumen digital berbasis blockchain milik MA Islamiyah Senori. Setiap ijazah dan sertifikat yang diterbitkan dicatat secara permanen di jaringan blockchain, sehingga keasliannya dapat dibuktikan kapan saja, oleh siapa saja, secara instan dan transparan.</p>
+    </div>
+
+    <footer>
+      <div>&copy; 2026 MA Islamiyah Senori &middot; Sistem Verifikasi Dokumen</div>
+      <div class="powered">Powered by Base Mainnet</div>
+    </footer>
+  </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.17.0/ethers.umd.min.js"></script>
+  <script src="verifikasi.js"></script>
+</body>
+</html>
